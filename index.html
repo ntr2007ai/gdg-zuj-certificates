@@ -10,10 +10,11 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Cairo:wght@400;700&family=Tajawal:wght@400;700&family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;700&family=Noto+Kufi+Arabic:wght@400;700&family=El+Messiri:wght@400;700&family=Reem+Kufi:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Lalezar&family=Almarai:wght@400;700&family=Changa:wght@400;700&family=Scheherazade+New:wght@400;700&family=Great+Vibes&family=Playfair+Display:wght@400;700&family=Montserrat:wght@400;700&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1712);--ink:light-dark(#202124,#e8f0ea);--soft:light-dark(#5f6368,#a8b5ac);--panel:light-dark(#eef7f0,#16221a);--line:light-dark(#d4e6d9,#2b3d31);--brand:light-dark(#137333,#1e8e3e);--gold:#34A853;--hi:#FBBC04;--field:light-dark(#fff,#1d2b22);--g-b:#4285F4;--g-r:#EA4335;--g-y:#FBBC04;--g-g:#34A853}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#ffffff;--ink:#202124;--soft:#5f6368;--panel:#eef7f0;--line:#d4e6d9;--brand:#137333;--gold:#34A853;--hi:#FBBC04;--field:#fff;--g-b:#4285F4;--g-r:#EA4335;--g-y:#FBBC04;--g-g:#34A853}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0f1712;--ink:#e8f0ea;--soft:#a8b5ac;--panel:#16221a;--line:#2b3d31;--brand:#1e8e3e;--field:#1d2b22}}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0f1712;--ink:#e8f0ea;--soft:#a8b5ac;--panel:#16221a;--line:#2b3d31;--brand:#1e8e3e;--field:#1d2b22}
 *{box-sizing:border-box;min-width:0}
-html,body{margin:0}
+html,body{margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
 header{background:#137333;color:#fff;padding:20px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px;position:relative}
 header::after{content:'';position:absolute;inset:auto 0 -6px 0;height:6px;background:linear-gradient(90deg,var(--g-b) 0 25%,var(--g-r) 0 50%,var(--g-y) 0 75%,var(--g-g) 0)}
@@ -64,7 +65,7 @@ button.pri:disabled{opacity:.5;cursor:default}
 .bar .who{flex:1;font-weight:700;font-size:18px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bar .n{color:var(--soft);font-size:14px}
 .canvas{background:repeating-conic-gradient(var(--panel) 0 25%,var(--bg) 0 50%) 0 0/22px 22px;border:1px solid var(--line);border-radius:12px;padding:clamp(8px,2vw,22px);display:grid;place-items:center}
-#cv{width:100%;height:auto;max-height:72vh;object-fit:contain;box-shadow:0 10px 30px #0003;cursor:grab;touch-action:none;background:#fff}
+#cv{display:block;width:100%;height:auto;max-width:calc(72vh * var(--ar,1.414));margin:auto;box-shadow:0 10px 30px #0003;cursor:grab;touch-action:none;background:#fff}
 #cv.drag{cursor:grabbing}
 .hint{font-size:14px;color:var(--soft);margin:0}
 .names{display:flex;flex-wrap:wrap;gap:6px;max-height:220px;overflow:auto;padding:2px}
@@ -75,7 +76,26 @@ button.pri:disabled{opacity:.5;cursor:default}
 #msg{font-size:15px;margin:8px 0 0;min-height:1.5em}
 #msg.err{color:#c0262d}
 .tag{font-size:13px;background:var(--hi);color:#202124;border-radius:4px;padding:1px 7px;font-weight:700}
-@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)}aside{border:0;order:2}.stage{order:1}}
+@media(max-width:900px){
+.app{grid-template-columns:minmax(0,1fr);min-height:0}
+aside,.stage{display:contents}
+section.step{background:var(--panel);padding:14px max(4vw,16px);border-bottom:1px solid var(--line)}
+section.step:nth-of-type(1){order:1}section.step:nth-of-type(2){order:2}
+.bar{order:3;padding:14px max(4vw,16px) 0}.canvas{order:4;margin:10px max(4vw,16px) 0}.hint{order:5;padding:8px max(4vw,16px) 0}
+#q{order:6;margin:10px max(4vw,16px) 0;width:auto}.names{order:7;margin:8px max(4vw,16px) 14px;max-height:150px}
+section.step:nth-of-type(3){order:8;border-top:1px solid var(--line)}section.step:nth-of-type(4){order:9}
+footer{order:10}
+#cv{max-width:100%}
+}
+@media(max-width:600px){
+header{padding:14px 16px 16px;gap:8px 14px}
+header p{display:none}
+h1{font-size:26px}
+.brand{padding:4px 12px 4px 8px;font-size:15px}.brand small{font-size:11px}.logo{width:36px;height:36px}
+.bar .who{font-size:15px;order:-1;flex-basis:100%;text-align:center}
+.bar{justify-content:space-between}
+.canvas{padding:6px;border-radius:8px}
+}
 @media(prefers-reduced-motion:reduce){.prog i{transition:none}}
 </style>
 </head>
@@ -222,7 +242,7 @@ function draw(c,row,guides){
   g.setLineDash([]);
 }
 let raf=0;
-function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!tpl)return;const pw=Math.min(tpl.width,1800);const ph=Math.round(pw*tpl.height/tpl.width);if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}draw(cv,rows[cur],true)})}
+function render(){if(raf)return;raf=requestAnimationFrame(()=>{raf=0;if(!tpl)return;const pw=Math.min(tpl.width,1800);const ph=Math.round(pw*tpl.height/tpl.width);cv.style.setProperty('--ar',(tpl.width/tpl.height).toFixed(4));if(cv.width!==pw||cv.height!==ph){cv.width=pw;cv.height=ph}draw(cv,rows[cur],true)})}
 
 /* ---------- UI: names ---------- */
 function nameOf(i){const f=fields.find(f=>f.src>=0);const r=rows[i]||[];return f?String(r[f.src]??'').trim():String(r[0]??'').trim()}
